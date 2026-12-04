@@ -100,22 +100,11 @@ helm install ch-798 . \
 ssh -o ExitOnForwardFailure=yes -L 127.0.0.1:8092:127.0.0.1:8092 amagi@10.0.9.68 \
   'kubectl -n prp-channels port-forward --address 127.0.0.1 deploy/ch-798-6d755cffbc-sr7qg 8092:8092'
 
-![[Attachments/Pasted image 20261116192908.png]] 
-change playlist
-prp102 channel name
-404
+
+**To build image locally**
+we need to do `assembler/ci/build.sh and image.sh debug` for base and debug image.
 
 
-![[Attachments/Pasted image 20261117170408.png]] 
-
-![[Attachments/Pasted image 20261117172038.png]] 
-![[Attachments/Pasted image 20261117172355.png]] 
-![[Attachments/Pasted image 20261117192000.png]] 
-![[Attachments/Pasted image 20261118095915.png]] 
-![[Attachments/Pasted image 20261118100153.png]] 
-
-![[Attachments/Pasted image 20261118162828.png]]  
-
-
-add smaller rendered asset
-add slate of 10 mins
+-name: GST_DEBUG
+value: "prpsrcobs:5"
+**to show the debug logs in the assembler**

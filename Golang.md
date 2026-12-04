@@ -1,4 +1,10 @@
   - ![[Attachments/Pasted image 20261105123820.png]] 
   - package main is used to make runnable file otherwise it will not be executable, as of now understanding.
   - ![[Attachments/Pasted image 20261105154212.png]] 
-  - fmt is standard default library to format 
+  - fmt is standard default library to format  
+  - ![[Attachments/Pasted image 20261119154705.png|578]] 
+  - var card string = "ace of spades" syntax to assign variable 
+  - card := "ace of spades" This is used to do dynamically, it is mostly used.
+  - This : is used only for initialisation and not assignment
+  - ![[Attachments/Pasted image 20261119161235.png]]
+  - 
