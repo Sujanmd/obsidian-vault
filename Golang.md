@@ -13,3 +13,44 @@
   - cards=append(cards,"six of spades")
   - ![[Attachments/Pasted image 20261208105048.png|491]] 
   - in for loop, every iteration is a re-declaration so := is used
+  - GO is not an OOP language
+  - ![[Attachments/Pasted image 20261215102300.png]] 
+  - This is used to declare that deck actually means []string and it can be replaces anywhere instead of []string
+  - ![[Attachments/Pasted image 20261215110912.png|574]] 
+  - The (d deck) is called the receiver 
+  - ![[Attachments/Pasted image 20261215112421.png|599]] 
+  - when we dont want to use the index in a for loop, we use the _  so that it does not return any error.
+  - slicing or selecting a range in slices is same as python itself.
+  - we can return multiple values from a function
+  - byte slice is used to store the ascii values in a slice 
+  - ![[Attachments/Pasted image 20261215120443.png|484]] 
+  - This is for type conversion
+  - we do this because we have a deck and in order to store that into the local system we need to have a slice of bytes so we type convert
+  - import "strings" on top and then we can use Join function to join the contents of the slice into a single string
+  - nil is returned if there is no error
+  - **Testing with go**
+  -  To make a test in go we need to create a new file with \_test.go ie the ending should be like that eg- deck_test.go
+  - to run all tests in a package we run go test
+  - ![[Attachments/Pasted image 20261215143807.png|457]] 
+  - While writing a test file, we need to have the package "testing" imported and name of the function should be TestC... where the letter after test and t in test must be capital, the function will take (t \*testing) as an argument and the output is given as t.Errorf()
+  - in Go, **else** should be place on the same line as the closing bracket of if or else error will be shown as go will put semicolon on the end of each bracket automatically.
+  - Struct is data structure, collection of properties that are related together. 
+  - **pointer concepts in go**
+  - go is pass by value language, it copies the reference to new address.    
+  - ![[Attachments/Pasted image 20261215160513.png]] 
+  - ![[Attachments/Pasted image 20261215160743.png]] 
+  - ![[Attachments/Pasted image 20261215161035.png]] 
+  - When * is given in the place of a declaration of type then it means that it is a pointer type and not a dereferencing operator
+  - if receiver is pointer type, then we can all without referencing operator-
+  - ![[Attachments/Pasted image 20261215162228.png|621]] 
+  - ![[Attachments/Pasted image 20261215165209.png]] 
+  - for reference types we dont need to use pointers
+  - maps are key-value pairs, all the keys of same type, all the keys of values of same type.
+  - ![[Attachments/Pasted image 20261215170523.png]] 
+  - or we can do `colors:= make(map[string]string)`
+  -  delete(colors,10)
+  - ![[Attachments/Pasted image 20261215173442.png]]
+  - we need to place comma after every declaration, even after the last one. 
+  - ![[Attachments/Pasted image 20261215173646.png]]
+  - **Interfaces**
+  - 
