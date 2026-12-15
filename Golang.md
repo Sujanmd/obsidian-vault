@@ -7,4 +7,9 @@
   - card := "ace of spades" This is used to do dynamically, it is mostly used.
   - This : is used only for initialisation and not assignment
   - ![[Attachments/Pasted image 20261119161235.png]]
-  - 
+  - Array- fixed length, slice-variable
+  - every element in slice- same type
+  - ![[Attachments/Pasted image 20261208104107.png]] 
+  - cards=append(cards,"six of spades")
+  - ![[Attachments/Pasted image 20261208105048.png|491]] 
+  - in for loop, every iteration is a re-declaration so := is used

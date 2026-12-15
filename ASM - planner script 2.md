@@ -56,3 +56,40 @@ The 47 slate episodes fall into two distinct categories in the Assembler logs:
     - Because the logged duration is `00:00:00` and the next asset started at `+0ms`, these represent sub-millisecond/micro-boundary plan gaps (`interior_hole`) between rows rather than visible on-air slate.
 
 
+# This is how it is working now
+Flow:
+
+1. Checks http://localhost:24080 first (works directly if running inside the planner3-api pod
+
+or if a port-forward is already active).
+
+2. If localhost:24080 is not listening:
+
+- Inside another Kubernetes pod (e.g. aw-compass-toolbox): notifies that it is not in the
+
+planner3-api pod and connects via cluster DNS (http://planner3-api-cluster-ip.amaginow.svc.cluster.local:80).
+
+- Outside the cluster (local laptop): notifies and starts a temporary background
+
+'kubectl port-forward svc/planner3-api-cluster-ip 24080:80' tunnel.
+
+
+check for other assembler running
+read the new logs once again in detail
+
+**now we are checking using lane monitoring**
+### How `lane_monitor.*` Validation Works
+
+- **Records Queried (`lane_monitor.*`):** Queries `lane_monitor.asset_start` (with `item_uuid`, `air_start_ns`, `lane`, `element`), `lane_monitor.asset_end` (the reference-lane `INFO` record kept alive even under high asset log rates per §12.6, carrying `item_uuid`, `air_start_ns`, `air_end_ns`, `outcome`, `run_ranges`), `lane_monitor.slate_start` / `lane_monitor.slate_end` (when `prplanemonitor` observes slate arriving at the muxer input), and `lane_monitor.heartbeat` (liveness fallback).
+    
+- **Clock-Free Element Compliance (Rule P-15 & N-8):** Because `prplanemonitor` is a clock-free streaming element, all air timestamps (`air_start_ns`, `air_end_ns`) come from stream events and carry `lane` (source lane name) + `element` (element instance name).
+    
+- **Direct `item_uuid` Join:** Unlike `source.row_push_start`, `lane_monitor.asset_start` and `lane_monitor.asset_end` carry `item_uuid` directly alongside the air timestamps—eliminating the two-hop `row_start_ns` join and verifying what actually reached the muxer input.
+    
+- **Timeout Protection:** Includes the `timeout=15` guard on `kubectl` calls so credential or pod lookup never hangs silently.
+
+```
+LogQL: {namespace="prp-channels",pod=~"amg09105c1776.*"} |~ "lane_monitor\\.(?:asset_start|asset_end|slate_start|slate_end|heartbeat)"
+```
+
+https://prod_push.intgnow3.secure.amagi.tv/boat/linear-tv/schedule/amg09105c1784

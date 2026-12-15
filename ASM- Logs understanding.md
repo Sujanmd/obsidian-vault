@@ -1,0 +1,1 @@
+Initially, all the logs have prefixes like app,fetch which specify a seperate thing regarding a thread or a timeline
