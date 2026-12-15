@@ -53,4 +53,11 @@
   - we need to place comma after every declaration, even after the last one. 
   - ![[Attachments/Pasted image 20261215173646.png]]
   - **Interfaces**
+  - structure example-
+  - ![[Attachments/Pasted image 20261215175148.png]] 
+  - ![[Attachments/Pasted image 20261215180622.png]] 
+  - ![[Attachments/Pasted image 20261215181106.png]] 
+  - ![[Attachments/Pasted image 20261215181339.png]] 
+  - ![[Attachments/Pasted image 20261215181603.png]] 
+  - ![[Attachments/Pasted image 20261215183925.png]] 
   - 
